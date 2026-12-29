@@ -1,1 +1,336 @@
-<p>This service is unavailable</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Checkout for Crafts by Oluwanifemi.">
+    <title>Checkout | Crafts by Oluwanifemi</title>
+    <style>
+        :root {
+            --ink: #18312a;
+            --muted: #687871;
+            --cream: #f8f5ee;
+            --paper: #fffdfa;
+            --green: #315b49;
+            --green-dark: #234638;
+            --line: #dedbd2;
+            --terracotta: #c76d4e;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: var(--ink);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            line-height: 1.5;
+        }
+        a { color: inherit; }
+        button, input, textarea, select { font: inherit; }
+        :focus-visible { outline: 3px solid #dcad55; outline-offset: 3px; }
+        .header {
+            background: var(--paper);
+            border-bottom: 1px solid var(--line);
+        }
+        .header-inner {
+            max-width: 1080px;
+            margin: auto;
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-family: Georgia, serif;
+            font-weight: 700;
+        }
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--green);
+            color: #fff;
+        }
+        .back-link { color: var(--muted); text-decoration: none; font-weight: 700; }
+        main {
+            max-width: 1080px;
+            margin: auto;
+            padding: 64px 24px 90px;
+        }
+        h1, h2 {
+            font-family: Georgia, serif;
+            line-height: 1.15;
+        }
+        h1 { margin: 0 0 10px; font-size: clamp(2.5rem, 6vw, 4.2rem); }
+        .intro { margin: 0 0 36px; color: var(--muted); }
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr .8fr;
+            gap: 28px;
+            align-items: start;
+        }
+        .panel {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 30px;
+        }
+        .panel h2 { margin-top: 0; }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+        .field { display: grid; gap: 7px; }
+        .field.full { grid-column: 1/-1; }
+        label { font-size: .86rem; font-weight: 800; }
+        input, textarea, select {
+            width: 100%;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+            padding: 12px 14px;
+            color: var(--ink);
+        }
+        textarea { min-height: 92px; resize: vertical; }
+        .helper { color: var(--muted); font-size: .8rem; }
+        .submit-button {
+            width: 100%;
+            margin-top: 22px;
+            border: 0;
+            border-radius: 999px;
+            padding: 15px;
+            background: var(--green);
+            color: #fff;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .submit-button:hover { background: var(--green-dark); }
+        .submit-button:disabled { opacity: .5; cursor: not-allowed; }
+        .order-summary { position: sticky; top: 24px; }
+        .summary-item {
+            display: grid;
+            grid-template-columns: 60px 1fr auto;
+            gap: 12px;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--line);
+        }
+        .summary-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .summary-name { font-weight: 800; }
+        .summary-meta { color: var(--muted); font-size: .82rem; }
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 20px;
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+        .empty {
+            padding: 32px 0;
+            color: var(--muted);
+            text-align: center;
+        }
+        .empty a {
+            display: inline-block;
+            margin-top: 12px;
+            color: var(--green);
+            font-weight: 800;
+        }
+        .status {
+            display: none;
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 12px;
+            background: #e6efe8;
+            color: var(--green-dark);
+            font-weight: 700;
+        }
+        .status.show { display: block; }
+        footer {
+            padding: 30px 24px;
+            background: #10231d;
+            color: rgba(255,255,255,.72);
+            text-align: center;
+            font-size: .84rem;
+        }
+        @media (max-width: 760px) {
+            main { padding: 40px 16px 70px; }
+            .checkout-grid { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .field.full { grid-column: auto; }
+            .panel { padding: 22px; }
+            .order-summary { position: static; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <a class="brand" href="homepage.html">
+                <span class="brand-mark">O</span>
+                <span>Crafts by Oluwanifemi</span>
+            </a>
+            <a class="back-link" href="homepage.html#shop">← Continue shopping</a>
+        </div>
+    </header>
+    <main>
+        <h1>Checkout</h1>
+        <p class="intro">Complete your details and send your order directly to us on WhatsApp.</p>
+        <div class="checkout-grid">
+            <section class="panel">
+                <h2>Delivery details</h2>
+                <form id="checkout-form">
+                    <div class="form-grid">
+                        <div class="field full">
+                            <label for="name">Full name</label>
+                            <input id="name" name="name" autocomplete="name" required>
+                        </div>
+                        <div class="field">
+                            <label for="phone">Phone number</label>
+                            <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+                        </div>
+                        <div class="field">
+                            <label for="email">Email address</label>
+                            <input id="email" name="email" type="email" autocomplete="email">
+                        </div>
+                        <div class="field full">
+                            <label for="address">Delivery address</label>
+                            <textarea id="address" name="address" autocomplete="street-address" required></textarea>
+                        </div>
+                        <div class="field">
+                            <label for="state">State</label>
+                            <input id="state" name="state" autocomplete="address-level1" required>
+                        </div>
+                        <div class="field">
+                            <label for="delivery">Delivery option</label>
+                            <select id="delivery" name="delivery" required>
+                                <option value="">Choose an option</option>
+                                <option value="Delivery quotation required">Delivery quotation required</option>
+                                <option value="Pick-up arrangement">Pick-up arrangement</option>
+                            </select>
+                        </div>
+                        <div class="field full">
+                            <label for="notes">Order notes <span class="helper">(optional)</span></label>
+                            <textarea id="notes" name="notes" placeholder="Colour, size or special instructions"></textarea>
+                        </div>
+                    </div>
+                    <button class="submit-button" id="submit-order" type="submit">Send order on WhatsApp</button>
+                    <div class="status" id="status" role="status" aria-live="polite">
+                        Your WhatsApp order is ready. Complete the send in WhatsApp to confirm.
+                    </div>
+                </form>
+            </section>
+            <aside class="panel order-summary">
+                <h2>Your order</h2>
+                <div id="summary-items"></div>
+                <div class="summary-total"><span>Total</span><span id="summary-total">₦0</span></div>
+            </aside>
+        </div>
+    </main>
+    <footer>© 2026 Crafts by Oluwanifemi · Handmade with love in Nigeria</footer>
+
+    <script>
+        const products = {
+            "burrette": { name: "Burrette", price: 4000, image: "items/burrette.jpg" },
+            "headband": { name: "Ruffled Headband", price: 3000, image: "items/ruffled_headbands.jpg" },
+            "bow": { name: "Bow Hair Clip", price: 500, image: "items/bow.jpg" },
+            "mesh-band": { name: "Mesh Hair Band", price: 500, image: "items/mesh_hairband.jpg" },
+            "ruffled-hat": { name: "Ruffled Hat", price: 500, image: "items/Ruffled_hat.jpg" },
+            "bandana": { name: "Bandana", price: 700, image: "items/bandana.jpg" },
+            "scrunchie": { name: "Scrunchie", price: 700, image: "items/scrunchie.jpg" },
+            "card-holder": { name: "Card Holder", price: 1500, image: "items/card_holder.jpg" },
+            "drawstring-pouch": { name: "Drawstring Pouch", price: 1000, image: "items/drawstring_pouch.jpg" },
+            "crochet-bag": { name: "Crochet Bag", price: 11000, image: "items/crochet_bag.jpg" },
+            "tote-bag": { name: "Tote Bag", price: 2000, image: "items/totebaga.jpg" },
+            "wallet": { name: "Crochet Wallet", price: 1000, image: "items/wallet.jpg" },
+            "slippers": { name: "Handmade Slippers", price: 7000, image: "items/leg.jpg" },
+            "case": { name: "Earbud Case", price: 1000, image: "items/cases.jpg" },
+            "ghana-hat": { name: "Ghana Ruffled Hat", price: 6000, image: "items/ghana_ruffledhat.jpg" }
+        };
+        const cartKey = "craftscart";
+        let cart = [];
+        try {
+            const saved = JSON.parse(localStorage.getItem(cartKey));
+            if (Array.isArray(saved)) cart = saved.filter(item => products[item.id] && item.quantity > 0);
+        } catch {
+            cart = [];
+        }
+        const formatNaira = value => "₦" + Number(value).toLocaleString("en-NG");
+
+        function renderSummary() {
+            const summary = document.getElementById("summary-items");
+            const submit = document.getElementById("submit-order");
+            if (!cart.length) {
+                summary.innerHTML = `<div class="empty">Your cart is empty.<br><a href="homepage.html#shop">Return to the shop</a></div>`;
+                submit.disabled = true;
+                document.getElementById("summary-total").textContent = "₦0";
+                return;
+            }
+            let total = 0;
+            summary.innerHTML = cart.map(item => {
+                const product = products[item.id];
+                const lineTotal = product.price * item.quantity;
+                total += lineTotal;
+                return `
+                    <div class="summary-item">
+                        <img src="${product.image}" alt="">
+                        <div>
+                            <div class="summary-name">${product.name}</div>
+                            <div class="summary-meta">Qty ${item.quantity} · ${formatNaira(product.price)} each</div>
+                        </div>
+                        <strong>${formatNaira(lineTotal)}</strong>
+                    </div>`;
+            }).join("");
+            document.getElementById("summary-total").textContent = formatNaira(total);
+            submit.disabled = false;
+        }
+
+        document.getElementById("checkout-form").addEventListener("submit", event => {
+            event.preventDefault();
+            if (!cart.length) return;
+            const form = event.currentTarget;
+            const data = new FormData(form);
+            let total = 0;
+            const orderLines = cart.map(item => {
+                const product = products[item.id];
+                const lineTotal = product.price * item.quantity;
+                total += lineTotal;
+                return `• ${product.name} × ${item.quantity} — ${formatNaira(lineTotal)}`;
+            });
+            const message = [
+                "Hello Crafts by Oluwanifemi! I'd like to place an order.",
+                "",
+                ...orderLines,
+                "",
+                `Order total: ${formatNaira(total)}`,
+                "Delivery: " + data.get("delivery"),
+                "",
+                "Customer details:",
+                `Name: ${data.get("name")}`,
+                `Phone: ${data.get("phone")}`,
+                `Email: ${data.get("email") || "Not provided"}`,
+                `Address: ${data.get("address")}`,
+                `State: ${data.get("state")}`,
+                `Notes: ${data.get("notes") || "None"}`
+            ].join("\n");
+            const url = "https://wa.me/2349162498534?text=" + encodeURIComponent(message);
+            document.getElementById("status").classList.add("show");
+            window.open(url, "_blank", "noopener");
+        });
+
+        renderSummary();
+    </script>
+</body>
+</html>

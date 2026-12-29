@@ -1,1228 +1,854 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-    <title>Home</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Handmade crochet bags, accessories, hats and custom crafts by Oluwanifemi.">
+    <title>Crafts by Oluwanifemi | Handmade with love</title>
     <style>
-        body {
-            padding-bottom: 300px;
-            background-color: lightgray;
-            padding-top: 25px;
+        :root {
+            --ink: #18312a;
+            --muted: #687871;
+            --cream: #f8f5ee;
+            --paper: #fffdfa;
+            --sage: #b7ccad;
+            --green: #315b49;
+            --green-dark: #234638;
+            --terracotta: #c76d4e;
+            --gold: #dcad55;
+            --line: #dedbd2;
+            --shadow: 0 18px 50px rgba(24, 49, 42, .12);
         }
 
-        .header {
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--cream);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            line-height: 1.6;
+        }
+        body.locked { overflow: hidden; }
+        button, input, select { font: inherit; }
+        button, a { -webkit-tap-highlight-color: transparent; }
+        button { cursor: pointer; }
+        img { max-width: 100%; display: block; }
+        a { color: inherit; }
+        :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+        .announcement {
+            background: var(--ink);
+            color: #fff;
+            text-align: center;
+            padding: 8px 20px;
+            font-size: .82rem;
+            letter-spacing: .04em;
+        }
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(248,245,238,.94);
+            border-bottom: 1px solid rgba(222,219,210,.8);
+            backdrop-filter: blur(12px);
+        }
+        .header-inner {
+            max-width: 1180px;
+            height: 76px;
+            margin: auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-family: Georgia, serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--green);
+            color: #fff;
+            font-family: Georgia, serif;
+        }
+        .nav-links { display: flex; gap: 28px; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: .92rem;
+            font-weight: 600;
+        }
+        .nav-links a:hover { color: var(--green); }
+        .header-actions { display: flex; align-items: center; gap: 10px; }
+        .icon-button {
+            border: 1px solid var(--line);
+            background: var(--paper);
+            border-radius: 999px;
+            min-height: 42px;
+            padding: 0 17px;
+            color: var(--ink);
+            font-weight: 700;
+        }
+        .icon-button:hover { background: #fff; border-color: var(--sage); }
+
+        main { overflow: hidden; }
+        .hero {
+            max-width: 1180px;
+            margin: auto;
+            padding: 72px 24px 84px;
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            align-items: center;
+            gap: 72px;
+        }
+        .eyebrow {
+            color: var(--terracotta);
+            text-transform: uppercase;
+            letter-spacing: .16em;
+            font-size: .76rem;
+            font-weight: 800;
+        }
+        h1, h2, h3 {
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.12;
+        }
+        h1 {
+            margin: 15px 0 22px;
+            font-size: clamp(3rem, 7vw, 5.8rem);
+            font-weight: 500;
+            letter-spacing: -.045em;
+        }
+        .hero-copy {
+            max-width: 580px;
+            margin: 0 0 28px;
+            color: var(--muted);
+            font-size: 1.08rem;
+        }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+        .button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 48px;
+            padding: 0 22px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 800;
+            transition: transform .2s, background .2s;
+        }
+        .button:hover { transform: translateY(-2px); }
+        .button-primary { background: var(--green); color: #fff; }
+        .button-primary:hover { background: var(--green-dark); }
+        .button-secondary { background: transparent; border-color: var(--line); }
+        .hero-visual { position: relative; }
+        .hero-visual::before {
+            content: "";
+            position: absolute;
+            inset: 12% -8% -8% 18%;
+            background: var(--sage);
+            border-radius: 40% 60% 42% 58%;
+            transform: rotate(5deg);
+        }
+        .hero-image {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4/5;
+            object-fit: cover;
+            border-radius: 180px 180px 28px 28px;
+            box-shadow: var(--shadow);
+        }
+        .hero-badge {
+            position: absolute;
+            right: -20px;
+            bottom: 32px;
+            padding: 15px 18px;
+            background: var(--paper);
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            font-size: .84rem;
+            font-weight: 700;
+        }
+
+        .trust-strip {
+            background: var(--paper);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+        .trust-inner {
+            max-width: 1180px;
+            margin: auto;
+            padding: 22px 24px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+        .trust-item strong { display: block; font-size: .95rem; }
+        .trust-item span { color: var(--muted); font-size: .82rem; }
+
+        .section {
+            max-width: 1180px;
+            margin: auto;
+            padding: 92px 24px;
+        }
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 36px;
+        }
+        .section-heading h2 { margin: 8px 0 0; font-size: clamp(2.2rem, 4vw, 3.5rem); }
+        .section-heading p { max-width: 520px; margin: 0; color: var(--muted); }
+
+        .catalog-controls {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+        .search {
+            width: min(100%, 360px);
+            height: 46px;
+            padding: 0 18px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: var(--paper);
+            color: var(--ink);
+        }
+        .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+        .filter {
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: transparent;
+            padding: 9px 15px;
+            color: var(--muted);
+            font-weight: 700;
+        }
+        .filter.active, .filter:hover {
+            background: var(--green);
+            border-color: var(--green);
+            color: #fff;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .product-card {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            overflow: hidden;
+            transition: transform .25s, box-shadow .25s;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+        }
+        .product-image-wrap {
+            height: 320px;
+            background: #eceae3;
+            overflow: hidden;
+        }
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .45s;
+        }
+        .product-card:hover .product-image { transform: scale(1.035); }
+        .product-info { padding: 20px; }
+        .product-category {
+            color: var(--terracotta);
+            font-size: .72rem;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            font-weight: 800;
+        }
+        .product-name {
+            margin: 6px 0 3px;
+            font-family: Georgia, serif;
+            font-size: 1.35rem;
+        }
+        .product-description {
+            min-height: 48px;
+            margin: 0 0 18px;
+            color: var(--muted);
+            font-size: .88rem;
+        }
+        .product-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .price { font-size: 1.08rem; font-weight: 800; }
+        .add-button {
+            border: 0;
+            border-radius: 999px;
+            padding: 10px 16px;
+            background: var(--green);
+            color: #fff;
+            font-weight: 800;
+        }
+        .add-button:hover { background: var(--green-dark); }
+        .empty-state {
+            grid-column: 1/-1;
+            padding: 60px 20px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .story {
+            background: var(--green);
+            color: #fff;
+        }
+        .story-inner {
+            max-width: 1180px;
+            margin: auto;
+            padding: 92px 24px;
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 70px;
+            align-items: center;
+        }
+        .story-image {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 24px;
+        }
+        .story h2 { margin: 12px 0 20px; font-size: clamp(2.4rem, 5vw, 4.2rem); }
+        .story p { color: rgba(255,255,255,.78); }
+        .story-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 28px;
+        }
+        .story-list span {
+            padding: 14px 16px;
+            background: rgba(255,255,255,.09);
+            border-radius: 12px;
+            font-weight: 700;
+        }
+
+        .contact {
+            max-width: 1180px;
+            margin: auto;
+            padding: 92px 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+        }
+        .contact h2 { margin: 12px 0 18px; font-size: clamp(2.4rem, 5vw, 4rem); }
+        .contact p { color: var(--muted); }
+        .contact-details {
+            display: grid;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        .contact-details a {
+            display: block;
+            padding: 16px 18px;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .contact-details a:hover { border-color: var(--sage); }
+        .service-card {
+            padding: 32px;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 24px;
+        }
+        .service-card h3 { margin-top: 0; font-size: 1.8rem; }
+        .service-card ul { padding-left: 20px; color: var(--muted); }
+
+        footer {
+            background: #10231d;
+            color: #fff;
+            padding: 46px 24px;
+        }
+        .footer-inner {
+            max-width: 1180px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            color: rgba(255,255,255,.72);
+            font-size: .86rem;
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            background: rgba(16,35,29,.45);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .25s;
+        }
+        .overlay.open { opacity: 1; pointer-events: auto; }
+        .cart-drawer {
             position: fixed;
             top: 0;
-            display: flex;
-            justify-content: space-evenly;
-            justify-content: center;
-            width: 100%;
-            left: 1px;
-            background-color: #efefef;
-            margin-bottom: 0;
-            margin-top: -15px;
-            z-index: 5;
-        }
-
-
-        .brand {
-            text-align: center;
-            text-decoration: solid;
-            margin-top: 25px;
-        }
-
-        .top {
-            display: flex;
-            flex-direction: row;
-            justify-content: space-between;
-            align-items: flex-start;
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 10px;
-            box-sizing: border-box;
-            gap: 15px;
-            overflow: hidden;
-        }
-
-        .side,
-        .side_2 {
-            width: 25%;
-            display: inline-block;
-            height: 330px;
-        }
-
-        .image {
-            width: 40%;
-            display: inline-block;
-            height: 450px;
-        }
-
-        #img {
-            width: 100%;
-            height: auto;
-            display: block;
-            border-radius: 12px;
-            vertical-align: middle;
-            align-items: center;
-            align-self: center;
-        }
-
-        .account,
-        .help,
-        .cart {
-            display: block;
-            background-color: #9dd33f;
-            width: 150px;
-            border-radius: 10px;
-            color: white;
-            font-size: 30px;
-            margin: 20px;
-            align-items: center;
-            padding: 10px;
-            cursor: pointer;
-            transition: background-color 0.3s ease, transform 0.1s ease;
-        }
-
-        .account:hover,
-        .cart:hover,
-        .help:hover {
-            background-color: #21c221;
-            transform: scale(1.1);
-        }
-
-        .notification {
-            position: fixed;
-            bottom: 20px;
-            right: -300px;
-            background-color: #556B2F;
-            color: white;
-            padding: 16px 24px;
-            border-radius: 8px;
-            font-weight: bold;
-            box-shadow: 0 4px 12-x rgba(0, 0, 0, 0.2);
-            transition: right 0.5s ease-in-out;
-            z-index: 2000;
-        }
-
-        .notification.show {
-            right: 20px;
-            bottom: 20px;
-        }
-
-
-        .clear_btn {
-            width: 100%;
-            background: none;
-            color: #cc0000;
-            padding: 8px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        .search_box {
-            width: 100%;
-            max-width: 1200px;
-            margin: 30px auto;
-            padding: 0 20px;
-            box-sizing: border-box;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-left: 100px;
-
-        }
-
-        #search {
-            display: flex;
-            justify-content: center;
-            width: 70%;
-            margin-left: 100px;
-            padding: 12px 20px;
-            font-size: 16px;
-            border: 2px solid #ccc;
-            font-size: 16px;
-            border-radius: 25px;
-            outline: none;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        #search:focus {
-            border-color: #90ee90;
-            box-shadow: 0 0 8px rgba (144, 238, 144, 0.4);
-        }
-
-        .search {
-            margin-top: 20px;
-            display: block;
-            margin-bottom: 20px;
-            text-transform: lowercase;
-        }
-
-
-        .top_products {
-            color: #2c3e50;
-            font-size: 30px;
-            width: content;
-            padding-left: 20px;
-            margin-top: 30px;
-            margin-bottom: 20px;
-            border: 3.75px solid #92ac65;
-            border-radius: 20px;
-
-
-        }
-
-        .items {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 25px;
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-            box-sizing: border-box;
-        }
-
-        .item {
-            display: inline-block;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            background-color: #ffffff;
-            border: 1px solid #eaeaea;
-            border-radius: 12px;
-            padding: 15px;
+            right: 0;
+            z-index: 50;
+            width: min(430px, 100%);
+            height: 100dvh;
+            padding: 26px;
+            background: var(--paper);
+            transform: translateX(100%);
+            transition: transform .32s ease;
             display: flex;
             flex-direction: column;
+        }
+        .cart-drawer.open { transform: translateX(0); }
+        .cart-head {
+            display: flex;
+            align-items: center;
             justify-content: space-between;
-            box-sizing: border-box;
-            height: 100%;
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 18px;
         }
-
-        .item:hover {
-            transform: translateY(-15px);
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15)
+        .cart-head h2 { margin: 0; }
+        .close-button {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            background: transparent;
+            font-size: 1.2rem;
         }
-
-        .products {
-            width: 100%;
-            height: 220px;
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 18px 0;
+        }
+        .cart-item {
+            display: grid;
+            grid-template-columns: 72px 1fr auto;
+            gap: 14px;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--line);
+        }
+        .cart-item img {
+            width: 72px;
+            height: 72px;
             object-fit: cover;
-            border-radius: 8px;
-            margin-bottom: 12px;
-        }
-
-        .item_img {
-            margin-bottom: 0;
-        }
-
-        .item_name {
-            margin-top: 0;
-            margin-bottom: 0;
-            align-self: center;
-            font-size: 30px;
-        }
-
-        .price_tag {
-            margin-top: 0;
-            margin-bottom: 10px;
-            align-self: center;
-            font-size: 23px;
-        }
-
-        .cart_button {
-            margin-bottom: 20px;
-            background-color: lightgreen;
-            border-style: solid;
-            border-style: none;
-            height: 25px;
-            border-radius: 10px;
-            width: 200px;
-            align-self: center;
-        }
-
-        .announcement_div {
-            background-color: #556b2f;
-            color: white;
-            overflow: hidden;
-            white-space: nowrap;
-            padding: 15px 0 5px 0;
-            font-size: 15ppx;
-            font-weight: bold;
-            letter-spacing: 1px;
-            z-index: 10000;
-        }
-
-        .announcement_text {
-            display: inline-block;
-            padding-left: 100%;
-            animation: marquee 25s linear infinite;
-        }
-
-        #help-modal {
-            background-color: #ffffff;
-            border: 2px solid #556B2F;
-            border-radius: 13px;
-            padding: 20px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-        }
-
-        #cart_drawer {
-            display: none;
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 90%;
-            max-width: 400px;
-            background-color: #ffffff;
-            border: 2px solid #556b2f;
             border-radius: 12px;
-            padding: 20px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-            z-index: 1000000;
-            text-align: center;
         }
-
-        #cart_drawer button {
-            background-color: lightgreen;
-            padding: 7px 15px;
-            border: none;
-            border: 2px solid wheat;
-            transition: all 0.2s;
+        .cart-item-name { font-weight: 800; }
+        .cart-item-price { color: var(--muted); font-size: .86rem; }
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
         }
-
-        #cart_drawer button:hover {
-            background-color: green;
-            border: 2px solid lightblue;
-            box-shadow: 0 50 100px rgba(0, 0, 0, 0.3);
+        .quantity-control button {
+            width: 28px;
+            height: 28px;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            background: #fff;
         }
-
-        @keyframes marquee {
-            0% {
-                transform: translate(0, 0);
-            }
-
-            100% {
-                transform: translate(-100%, 0);
-            }
+        .remove-button {
+            border: 0;
+            background: transparent;
+            color: #9a4938;
+            font-size: .78rem;
+            padding: 6px;
         }
-
+        .cart-empty { padding: 50px 10px; text-align: center; color: var(--muted); }
+        .cart-footer {
+            border-top: 1px solid var(--line);
+            padding-top: 18px;
+        }
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            font-size: 1.12rem;
+            font-weight: 800;
+        }
+        .checkout-button {
+            width: 100%;
+            border: 0;
+            border-radius: 999px;
+            padding: 14px;
+            background: var(--green);
+            color: #fff;
+            font-weight: 800;
+        }
+        .checkout-button:disabled { opacity: .45; cursor: not-allowed; }
+        .notification {
+            position: fixed;
+            left: 50%;
+            bottom: 24px;
+            z-index: 70;
+            transform: translate(-50%, 100px);
+            padding: 12px 18px;
+            background: var(--ink);
+            color: #fff;
+            border-radius: 999px;
+            opacity: 0;
+            transition: .25s;
+            white-space: nowrap;
+        }
+        .notification.show { transform: translate(-50%, 0); opacity: 1; }
 
         @media (max-width: 900px) {
-            .items {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 2opx;
-                width: 100%;
-                max-width: 1200px;
-                margin: 0 auto;
-                padding: 20px;
-                box-sizing: border-box;
-            }
-
-            .image {
-                display: block;
-            }
-
-
+            .nav-links { display: none; }
+            .hero { grid-template-columns: 1fr; gap: 46px; padding-top: 48px; }
+            .hero-copy { max-width: 680px; }
+            .hero-visual { max-width: 620px; margin: auto; }
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .story-inner, .contact { grid-template-columns: 1fr; gap: 45px; }
+            .story-image { max-height: 560px; }
         }
-
-        @media (min-width: 1200px) {
-            .items {
-                display: grid;
-                grid-template-columns: 1fr 1fr 1fr 1fr;
-                gap: 30px;
-            }
+        @media (max-width: 620px) {
+            .announcement { font-size: .72rem; }
+            .header-inner { height: 68px; padding: 0 16px; }
+            .brand { font-size: 1rem; }
+            .brand-mark { width: 34px; height: 34px; }
+            .icon-button { padding: 0 13px; }
+            .hero { padding: 36px 16px 60px; }
+            h1 { font-size: 3.15rem; }
+            .hero-badge { right: 8px; bottom: 16px; }
+            .trust-inner { grid-template-columns: 1fr; gap: 16px; }
+            .section { padding: 70px 16px; }
+            .section-heading { align-items: start; flex-direction: column; }
+            .catalog-controls { flex-direction: column; }
+            .search { width: 100%; }
+            .product-grid { grid-template-columns: 1fr; }
+            .product-image-wrap { height: 360px; }
+            .story-inner, .contact { padding: 70px 16px; }
+            .story-list { grid-template-columns: 1fr; }
+            .footer-inner { flex-direction: column; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition-duration: .01ms !important; }
         }
     </style>
 </head>
-
 <body>
-    <div class="announcement_div">
-        <div class="announcement_text">Welcome to Crafts by Oluwanifemi Explore our unique handmade crafts and enjoy up
-            to 50% off on all orders. Shop now and experience the beauty of artisanal creations.
+    <div class="announcement">Handmade in Nigeria · Delivery available · Custom orders welcome</div>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="#top" aria-label="Crafts by Oluwanifemi home">
+                <span class="brand-mark">O</span>
+                <span>Crafts by Oluwanifemi</span>
+            </a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="#shop">Shop</a>
+                <a href="#story">Our story</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="header-actions">
+                <button class="icon-button" id="cart-button" type="button" aria-haspopup="dialog">
+                    Cart (<span id="cart-count">0</span>)
+                </button>
+            </div>
         </div>
-    </div>
-    <div class="notification" id="notification">🛒 Item added to cart</div>
-    <div class="header">
-        <p class="brand"><span class="specials">~</span>CRAFTS BY OLUWANIFEMI</p>
+    </header>
 
-    </div>
-    <div class="top">
-        <div class="side">
-            <p>Our crafts are made with love and care, using high-quality materials.</p>
-            <p>Our services include</p>
-            <ul>
-                <li>Totebags</li>
-                <li>Pouches</li>
-                <li>Vest</li>
-                <li>Earpod cases</li>
-                <li>Ruffled Hat</li>
-                <li>Pillow Cover</li>
-                <li>Mesh Top</li>
-                <li>Shrug</li>
-                <li>School Bags</li>
-                <li>Keyholders</li>
-                <li>Beanie Cap</li>
-                <li>Handkerchief and socks</li>
-            </ul>
+    <main id="top">
+        <section class="hero">
+            <div>
+                <div class="eyebrow">Thoughtfully handmade</div>
+                <h1>Made slowly.<br>Loved daily.</h1>
+                <p class="hero-copy">Discover one-of-a-kind crochet pieces and handcrafted accessories made with care, personality and quality materials.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#shop">Explore the collection</a>
+                    <a class="button button-secondary" href="#contact">Request a custom piece</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img class="hero-image" src="items/crochetbag.jpg" alt="Handmade crochet bag by Oluwanifemi">
+                <div class="hero-badge">Small-batch<br>handmade pieces</div>
+            </div>
+        </section>
+
+        <div class="trust-strip">
+            <div class="trust-inner">
+                <div class="trust-item"><strong>Handmade with care</strong><span>Crafted in small batches</span></div>
+                <div class="trust-item"><strong>Custom options</strong><span>Colours and sizes on request</span></div>
+                <div class="trust-item"><strong>Easy ordering</strong><span>Secure cart and WhatsApp checkout</span></div>
+            </div>
+        </div>
+
+        <section class="section" id="shop">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">The collection</div>
+                    <h2>Pieces to love</h2>
+                </div>
+                <p>From everyday accessories to statement bags, every piece is designed to bring a little handmade joy to your routine.</p>
+            </div>
+            <div class="catalog-controls">
+                <input class="search" id="search" type="search" placeholder="Search products..." aria-label="Search products">
+                <div class="filters" id="filters" aria-label="Filter products"></div>
+            </div>
+            <div class="product-grid" id="product-grid"></div>
+        </section>
+
+        <section class="story" id="story">
+            <div class="story-inner">
+                <img class="story-image" src="items/totebaga.jpg" alt="Handmade tote bag by Oluwanifemi">
+                <div>
+                    <div class="eyebrow">Made by Oluwanifemi</div>
+                    <h2>Craft that feels personal.</h2>
+                    <p>Every item begins with an idea and is brought to life by hand. The result is practical, expressive craft with the warmth and character that machine-made products cannot reproduce.</p>
+                    <div class="story-list">
+                        <span>Quality materials</span>
+                        <span>Careful finishing</span>
+                        <span>Unique details</span>
+                        <span>Made to order</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <div>
+                <div class="eyebrow">Let's make something</div>
+                <h2>Have an idea?</h2>
+                <p>Ask about custom colours, sizing, gift orders or a piece you do not see in the collection.</p>
+                <div class="contact-details">
+                    <a href="tel:+2349162498534">Call: +234 916 249 8534</a>
+                    <a href="mailto:info@craftsbyoluwanifemi.com">Email: info@craftsbyoluwanifemi.com</a>
+                    <a href="https://wa.me/2349162498534" target="_blank" rel="noopener">Chat on WhatsApp</a>
+                </div>
+            </div>
+            <div class="service-card">
+                <h3>Custom orders</h3>
+                <p>Share what you have in mind and we'll help turn it into a handmade piece.</p>
+                <ul>
+                    <li>Colour and size preferences</li>
+                    <li>Personal gifts and special occasions</li>
+                    <li>Bulk and event orders</li>
+                    <li>Availability and delivery details</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <span>© 2026 Crafts by Oluwanifemi. All rights reserved.</span>
+            <span>Handmade with love in Nigeria.</span>
         </div>
-        <div class="image">
-            <img src="images/IMG-20260427-WA0023.jpg" id="img">
-        </div>
-        <div class="side_2">
-            <marquee> ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER!
-                ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER!
-                ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER!
-                ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER! ORDER!
-                ORDER!</marquee>
-            <p>Delivery Available</p>
-            <p>Get up to 50% discount on all orders!</p>
-            <button class="account" id="account-btn" onclick="showAccount()">Account</button>
-            <button class="help" onclick="showHelp()">Help</button>
-            <button class="cart" id="cart_bt" onclick="viewCart()">🛒 Cart</button>
-        </div>
-    </div>
-    <div class="search_container">
-        <input class="search" style="align-items: center;" placeholder="Search for products" id="search"
-            onkeyup="searchFunction()">
-    </div>
-    <div class="top_products">Top Products</div>
-    <div class="items">
-        <div class="item">
-            <img src="items/burrette.jpg" class="products">
-            <p class="item_name">Burrette</p>
-            <p class="price_tag">4000</p>
-            <button class="cart_button" onclick="addtocart('Burrette' , 4000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/ruffled_headbands.jpg" class="products">
-            <p class="item_name">Headbands</p>
-            <p class="price_tag">3000</p>
-            <button class="cart_button" onclick="addtocart('Headbands', 3000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/bow.jpg" class="products">
-            <p class="item_name">Bow/Hair clip</p>
-            <p class="price_tag">500</p>
-            <button class="cart_button" onclick="addtocart('Bow/Hair clip', 500)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/mesh_hairband.jpg" class="products">
-            <p class="item_name">Hair band</p>
-            <p class="price_tag">500</p>
-            <button class="cart_button" onclick="addtocart('Hair band', 500)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/Ruffled_hat.jpg" class="products">
-            <p class="item_name">Ruffled Hat</p>
-            <p class="price_tag">500</p>
-            <button class="cart_button" onclick="addtocart('Ruffled Hat', 500)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/burrette.jpg" class="products">
-            <p class="item_name">Burrette</p>
-            <p class="price_tag">4000</p>
-            <button class="cart_button" onclick="addtocart('Burrette', 4000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/ruffled_headbands.jpg" class="products">
-            <p class="item_name">Headbands</p>
-            <p class="price_tag">3000</p>
-            <button class="cart_button" onclick="addtocart('Headbands', 3000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/bow.jpg" class="products">
-            <p class="item_name">Bow/Hair clip</p>
-            <p class="price_tag">500</p>
-            <button class="cart_button" onclick="addtocart('Bow/Hair clip', 500)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/mesh_hairband.jpg" class="products">
-            <p class="item_name">Hair band</p>
-            <p class="price_tag">500</p>
-            <button class="cart_button" onclick="addtocart('Hair band', 500)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/Ruffled_hat.jpg" class="products">
-            <p class="item_name">Ruffled Hat</p>
-            <p class="price_tag">500</p>
-            <button class="cart_button" onclick="addtocart('Ruffled Hat', 500)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/burrette.jpg" class="products">
-            <p class="item_name">Burrette</p>
-            <p class="price_tag">4000</p>
-            <button class="cart_button" onclick="addtocart('Burrette', 4000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/ruffled_headbands.jpg" class="products">
-            <p class="item_name">Headbands</p>
-            <p class="price_tag">3000</p>
-            <button class="cart_button" onclick="addtocart('Headbands', 3000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/bow.jpg" class="products">
-            <p class="item_name">Bow/Hair clip</p>
-            <p class="price_tag">500</p>
-            <button class="cart_button" onclick="addtocart('Bow/Hair clip', 500)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/mesh_hairband.jpg" class="products">
-            <p class="item_name">Hair band</p>
-            <p class="price_tag">500</p>
-            <button class="cart_button" onclick="addtocart('Hair band', 500)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/Ruffled_hat.jpg" class="products">
-            <p class="item_name">Ruffled Hat</p>
-            <p class="price_tag">500</p>
-            <button class="cart_button" onclick="addtocart('Ruffled Hat', 500)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/burrette.jpg" class="products">
-            <p class="item_name">Burrette</p>
-            <p class="price_tag">4000</p>
-            <button class="cart_button" onclick="addtocart('Burrette' , 4000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/ruffled_headbands.jpg" class="products">
-            <p class="item_name">Headbands</p>
-            <p class="price_tag">3000</p>
-            <button class="cart_button" onclick="addtocart('Headbands', 3000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/bow.jpg" class="products">
-            <p class="item_name">Bow/Hair clip</p>
-            <p class="price_tag">500</p>
-            <button class="cart_button" onclick="addtocart('Bow/Hair clip', 500)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/mesh_hairband.jpg" class="products">
-            <p class="item_name">Hair band</p>
-            <p class="price_tag">500</p>
-            <button class="cart_button" onclick="addtocart('Hair band', 500)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/Ruffled_hat.jpg" class="products">
-            <p class="item_name">Ruffled Hat</p>
-            <p class="price_tag">500</p>
-            <button class="cart_button" onclick="addtocart('Ruffled Hat', 500)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/burrette.jpg" class="products">
-            <p class="item_name">Burrette</p>
-            <p class="price_tag">4000</p>
-            <button class="cart_button" onclick="addtocart('Burrette', 4000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/ruffled_headbands.jpg" class="products">
-            <p class="item_name">Headbands</p>
-            <p class="price_tag">3000</p>
-            <button class="cart_button" onclick="addtocart('Headbands', 3000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/bow.jpg" class="products">
-            <p class="item_name">Bow/Hair clip</p>
-            <p class="price_tag">500</p>
-            <button class="cart_button" onclick="addtocart('Bow/Hair clip', 500)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/mesh_hairband.jpg" class="products">
-            <p class="item_name">Hair band</p>
-            <p class="price_tag">500</p>
-            <button class="cart_button" onclick="addtocart('Hair band', 500)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/Ruffled_hat.jpg" class="products">
-            <p class="item_name">Ruffled Hat</p>
-            <p class="price_tag">500</p>
-            <button class="cart_button" onclick="addtocart('Ruffled Hat', 500)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/burrette.jpg" class="products">
-            <p class="item_name">Burrette</p>
-            <p class="price_tag">4000</p>
-            <button class="cart_button" onclick="addtocart('Burrette', 4000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/ruffled_headbands.jpg" class="products">
-            <p class="item_name">Headbands</p>
-            <p class="price_tag">3000</p>
-            <button class="cart_button" onclick="addtocart('Headbands', 3000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/bow.jpg" class="products">
-            <p class="item_name">Bow/Hair clip</p>
-            <p class="price_tag">500</p>
-            <button class="cart_button" onclick="addtocart('Bow/Hair clip', 500)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/mesh_hairband.jpg" class="products">
-            <p class="item_name">Hair band</p>
-            <p class="price_tag">500</p>
-            <button class="cart_button" onclick="addtocart('Hair band', 500)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/Ruffled_hat.jpg" class="products">
-            <p class="item_name">Ruffled Hat</p>
-            <p class="price_tag">500</p>
-            <button class="cart_button" onclick="addtocart('Ruffled Hat', 500)">Add to cart</button>
-        </div>
-    </div>
-    <div class="top_products">Limited deals</div>
-    <div class="items">
-        <div class="item">
-            <img src="items/bandana.jpg" class="products">
-            <p class="item_name">Bandana</p>
-            <p class="price_tag">700</p>
-            <button class="cart_button" onclick="addtocart('Bandana', 700)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/ghana_ruffledhat.jpg" class="products">
-            <p class="item_name">Ghana Ruffledhat</p>
-            <p class="price_tag">6000</p>
-            <button class="cart_button" onclick="addtocart('Ghana Ruffledhat', 6000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/card_holder.jpg" class="products">
-            <p class="item_name">Card holder</p>
-            <p class="price_tag">1500</p>
-            <button class="cart_button" onclick="addtocart('Card holder', 1500)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/drawstring_pouch.jpg" class="products">
-            <p class="item_name">Drawstring pouch</p>
-            <p class="price_tag">1000</p>
-            <button class="cart_button" onclick="addtocart('Drawstring pouch', 1000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/scrunchie.jpg" class="products">
-            <p class="item_name">Scrunchie</p>
-            <p class="price_tag">700</p>
-            <button class="cart_button" onclick="addtocart('Scrunchie', 700)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/bandana.jpg" class="products">
-            <p class="item_name">Bandana</p>
-            <p class="price_tag">700</p>
-            <button class="cart_button" onclick="addtocart('Bandana', 700)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/ghana_ruffledhat.jpg" class="products">
-            <p class="item_name">Ghana Ruffledhat</p>
-            <p class="price_tag">6000</p>
-            <button class="cart_button" onclick="addtocart('Ghana Ruffledhat', 6000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/card_holder.jpg" class="products">
-            <p class="item_name">Card holder</p>
-            <p class="price_tag">1500</p>
-            <button class="cart_button" onclick="addtocart('Card holder', 1500)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/drawstring_pouch.jpg" class="products">
-            <p class="item_name">Drawstring pouch</p>
-            <p class="price_tag">1000</p>
-            <button class="cart_button" onclick="addtocart('Drawstring pouch', 1000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/scrunchie.jpg" class="products">
-            <p class="item_name">Scrunchie</p>
-            <p class="price_tag">700</p>
-            <button class="cart_button" onclick="addtocart('Scrunchie', 700)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/bandana.jpg" class="products">
-            <p class="item_name">Bandana</p>
-            <p class="price_tag">700</p>
-            <button class="cart_button" onclick="addtocart('Bandana', 700)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/ghana_ruffledhat.jpg" class="products">
-            <p class="item_name">Ghana Ruffledhat</p>
-            <p class="price_tag">6000</p>
-            <button class="cart_button" onclick="addtocart('Ghana Ruffledhat', 6000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/card_holder.jpg" class="products">
-            <p class="item_name">Card holder</p>
-            <p class="price_tag">1500</p>
-            <button class="cart_button" onclick="addtocart('Card holder', 1500)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/drawstring_pouch.jpg" class="products">
-            <p class="item_name">Drawstring pouch</p>
-            <p class="price_tag">1000</p>
-            <button class="cart_button" onclick="addtocart('Drawstring pouch', 1000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/scrunchie.jpg" class="products">
-            <p class="item_name">Scrunchie</p>
-            <p class="price_tag">700</p>
-            <button class="cart_button" onclick="addtocart('Scrunchie', 700)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/bandana.jpg" class="products">
-            <p class="item_name">Bandana</p>
-            <p class="price_tag">700</p>
-            <button class="cart_button" onclick="addtocart('Bandana', 700)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/ghana_ruffledhat.jpg" class="products">
-            <p class="item_name">Ghana Ruffledhat</p>
-            <p class="price_tag">6000 </p>
-            <button class="cart_button" onclick="addtocart('Ghana Ruffledhat', 6000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/card_holder.jpg" class="products">
-            <p class="item_name">Card holder</p>
-            <p class="price_tag">1500</p>
-            <button class="cart_button" onclick="addtocart('Card holder', 1500)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/drawstring_pouch.jpg" class="products">
-            <p class="item_name">Drawstring pouch</p>
-            <p class="price_tag">1000</p>
-            <button class="cart_button" onclick="addtocart('Drawstring pouch', 1000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/scrunchie.jpg" class="products">
-            <p class="item_name">Scrunchie</p>
-            <p class="price_tag">700</p>
-            <button class="cart_button" onclick="addtocart('Scrunchie', 700)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/bandana.jpg" class="products">
-            <p class="item_name">Bandana</p>
-            <p class="price_tag">700</p>
-            <button class="cart_button" onclick="addtocart('Bandana', 700)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/ghana_ruffledhat.jpg" class="products">
-            <p class="item_name">Ghana Ruffledhat</p>
-            <p class="price_tag">6000</p>
-            <button class="cart_button" onclick="addtocart('Ghana Ruffledhat', 6000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/card_holder.jpg" class="products">
-            <p class="item_name">Card holder</p>
-            <p class="price_tag">1500</p>
-            <button class="cart_button" onclick="addtocart('Card holder', 1500)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/drawstring_pouch.jpg" class="products">
-            <p class="item_name">Drawstring pouch</p>
-            <p class="price_tag">1000</p>
-            <button class="cart_button" onclick="addtocart('Drawstring pouch', 1000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/scrunchie.jpg" class="products">
-            <p class="item_name">Scrunchie</p>
-            <p class="price_tag">700</p>
-            <button class="cart_button" onclick="addtocart('Scrunchie', 700)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/bandana.jpg" class="products">
-            <p class="item_name">Bandana</p>
-            <p class="price_tag">700</p>
-            <button class="cart_button" onclick="addtocart('Bandana', 700)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/ghana_ruffledhat.jpg" class="products">
-            <p class="item_name">Ghana Ruffledhat</p>
-            <p class="price_tag">6000 </p>
-            <button class="cart_button" onclick="addtocart('Ghana Ruffledhat', 6000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/card_holder.jpg" class="products">
-            <p class="item_name">Card holder</p>
-            <p class="price_tag">1500</p>
-            <button class="cart_button" onclick="addtocart('Card holder', 1500)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/drawstring_pouch.jpg" class="products">
-            <p class="item_name">Drawstring pouch</p>
-            <p class="price_tag">1000</p>
-            <button class="cart_button" onclick="addtocart('Drawstring pouch', 1000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/scrunchie.jpg" class="products">
-            <p class="item_name">Scrunchie</p>
-            <p class="price_tag">700</p>
-            <button class="cart_button" onclick="addtocart('Scrunchie', 700)">Add to cart</button>
-        </div>
-    </div>
-    <div class="top_products">Pre-order</div>
-    <p>We make according to your specifications</p>
-    <div class="items">
-        <div class="item">
-            <img src="items/crochet_bag.jpg" class="products">
-            <p class="item_name">Crochet Bag</p>
-            <p class="price_tag">11000</p>
-            <button class="cart_button" onclick="addtocart('Crochet Bag', 11000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/leg.jpg" class="products">
-            <p class="item_name">Slippers</p>
-            <p class="price_tag">7000</p>
-            <button class="cart_button" onclick="addtocart('Slippers', 7000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/totebaga.jpg" class="products">
-            <p class="item_name">Tote bag</p>
-            <p class="price_tag">2000</p>
-            <button class="cart_button" onclick="addtocart('Tote bag', 2000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/wallet.jpg" class="products">
-            <p class="item_name">Wallet</p>
-            <p class="price_tag">1000</p>
-            <button class="cart_button" onclick="addtocart('Wallet', 11000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/cases.jpg" class=" products">
-            <p class="item_name">Cases</p>
-            <p class="price_tag">1000</p>
-            <button class="cart_button" onclick="addtocart('Cases', 1000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/crochet_bag.jpg" class="products">
-            <p class="item_name">Crochet Bag</p>
-            <p class="price_tag">11000</p>
-            <button class="cart_button" onclick="addtocart('Crochet Bag', 11000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/leg.jpg" class="products">
-            <p class="item_name">Slippers</p>
-            <p class="price_tag">7000</p>
-            <button class="cart_button" onclick="addtocart('Slippers', 7000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/totebaga.jpg" class="products">
-            <p class="item_name">Tote bag</p>
-            <p class="price_tag">2000</p>
-            <button class="cart_button" onclick="addtocart('Tote bag', 2000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/wallet.jpg" class="products">
-            <p class="item_name">Wallet</p>
-            <p class="price_tag">1000</p>
-            <button class="cart_button" onclick="addtocart('Wallet', 1000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/cases.jpg" class=" products">
-            <p class="item_name">Cases</p>
-            <p class="price_tag">1000</p>
-            <button class="cart_button" onclick="addtocart('Cases', 1000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/crochet_bag.jpg" class="products">
-            <p class="item_name">Crochet Bag</p>
-            <p class="price_tag">11000</p>
-            <button class="cart_button" onclick="addtocart('Crochet Bag', 11000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/leg.jpg" class="products">
-            <p class="item_name">Slippers</p>
-            <p class="price_tag">7000</p>
-            <button class="cart_button" onclick="addtocart('Slippers', 7000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/totebaga.jpg" class="products">
-            <p class="item_name">Tote bag</p>
-            <p class="price_tag">2000</p>
-            <button class="cart_button" onclick="addtocart('Tote bag', 2000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/wallet.jpg" class="products">
-            <p class="item_name">Wallet</p>
-            <p class="price_tag">1000</p>
-            <button class="cart_button" onclick="addtocart('Wallet', 1000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/cases.jpg" class=" products">
-            <p class="item_name">Cases</p>
-            <p class="price_tag">1000</p>
-            <button class="cart_button" onclick="addtocart('Cases', 1000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/crochet_bag.jpg" class="products">
-            <p class="item_name">Crochet Bag</p>
-            <p class="price_tag">11000</p>
-            <button class="cart_button" onclick="addtocart('Crochet Bag', 11000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/leg.jpg" class="products">
-            <p class="item_name">Slippers</p>
-            <p class="price_tag">7000</p>
-            <button class="cart_button" onclick="addtocart('Slippers', 7000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/totebaga.jpg" class="products">
-            <p class="item_name">Tote bag</p>
-            <p class="price_tag">2000</p>
-            <button class="cart_button" onclick="addtocart('Tote bag', 2000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/wallet.jpg" class="products">
-            <p class="item_name">Wallet</p>
-            <p class="price_tag">1000</p>
-            <button class="cart_button" onclick="addtocart('Wallet', 1000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/cases.jpg" class=" products">
-            <p class="item_name">Cases</p>
-            <p class="price_tag">1000</p>
-            <button class="cart_button" onclick="addtocart('Cases', 1000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/crochet_bag.jpg" class="products">
-            <p class="item_name">Crochet Bag</p>
-            <p class="price_tag">11000</p>
-            <button class="cart_button" onclick="addtocart('Crochet Bag', 11000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/leg.jpg" class="products">
-            <p class="item_name">Slippers</p>
-            <p class="price_tag">7000</p>
-            <button class="cart_button" onclick="addtocart('Slippers', 7000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/totebaga.jpg" class="products">
-            <p class="item_name">Tote bag</p>
-            <p class="price_tag">2000</p>
-            <button class="cart_button" onclick="addtocart('Tote bag', 2000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/wallet.jpg" class="products">
-            <p class="item_name">Wallet</p>
-            <p class="price_tag">1000</p>
-            <button class="cart_button" onclick="addtocart('Wallet', 1000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/cases.jpg" class=" products">
-            <p class="item_name">Cases</p>
-            <p class="price_tag">1000</p>
-            <button class="cart_button" onclick="addtocart('Cases', 1000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/crochet_bag.jpg" class="products">
-            <p class="item_name">Crochet Bag</p>
-            <p class="price_tag">11000</p>
-            <button class="cart_button" onclick="addtocart('Crochet Bag', 11000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/leg.jpg" class="products">
-            <p class="item_name">Slippers</p>
-            <p class="price_tag">7000</p>
-            <button class="cart_button" onclick="addtocart('Slippers', 7000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/totebaga.jpg" class="products">
-            <p class="item_name">Tote bag</p>
-            <p class="price_tag">2000</p>
-            <button class="cart_button" onclick="addtocart('Tote bag', 2000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/wallet.jpg" class="products">
-            <p class="item_name">Wallet</p>
-            <p class="price_tag">1000</p>
-            <button class="cart_button" onclick="addtocart('Wallet', 1000)">Add to cart</button>
-        </div>
-        <div class="item">
-            <img src="items/cases.jpg" class=" products">
-            <p class="item_name">Cases</p>
-            <p class="price_tag">1000</p>
-            <button class="cart_button" onclick="addtocart('Cases', 1000)">Add to cart</button>
-        </div>
-    </div>
-    <footer style="text-align: center; padding: 20px; background-color: #333; color: white; font-size: 12px;">
-        <p>&copy; 2026 Crafts by Oluwanifemi. All Rights Reserved. | Designed with Love.</p>
     </footer>
-    <div class="closing" style="text-align: center;">
-        <p>Contact us at info@craftsbyoluwanifemi.com</p>
-        <p>Follow us on social media: @craftsbyoluwanifemi</p>
-        <p>Phone: +234 9162498534</p>
-        <p>Business Hours: Mon-Sat 9am - 6pm</p>
-        <p>Thanks for shopping with us!</p>
 
-    </div>
+    <div class="overlay" id="overlay"></div>
+    <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+        <div class="cart-head">
+            <h2 id="cart-title">Your cart</h2>
+            <button class="close-button" id="close-cart" type="button" aria-label="Close cart">×</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total"><span>Total</span><span id="cart-total">₦0</span></div>
+            <button class="checkout-button" id="checkout-button" type="button">Proceed to checkout</button>
+        </div>
+    </aside>
+    <div class="notification" id="notification" role="status" aria-live="polite"></div>
+
     <script>
-        function searchFunction() {
-            var input, filter, items, itemName, i, txtValue;
-            input = document.getElementById('search');
-            filter = input.value.toLowerCase();
-            items = document.getElementsByClassName('item');
+        const products = [
+            { id: "burrette", name: "Burrette", price: 4000, category: "Accessories", image: "items/burrette.jpg", description: "A cheerful handmade hair accessory." },
+            { id: "headband", name: "Ruffled Headband", price: 3000, category: "Accessories", image: "items/ruffled_headbands.jpg", description: "Soft texture for effortless everyday style." },
+            { id: "bow", name: "Bow Hair Clip", price: 500, category: "Accessories", image: "items/bow.jpg", description: "A sweet finishing touch for any hairstyle." },
+            { id: "mesh-band", name: "Mesh Hair Band", price: 500, category: "Accessories", image: "items/mesh_hairband.jpg", description: "Lightweight and comfortable handmade band." },
+            { id: "ruffled-hat", name: "Ruffled Hat", price: 500, category: "Accessories", image: "items/Ruffled_hat.jpg", description: "A playful handmade hat with soft ruffles." },
+            { id: "bandana", name: "Bandana", price: 700, category: "Accessories", image: "items/bandana.jpg", description: "A versatile handmade accessory." },
+            { id: "scrunchie", name: "Scrunchie", price: 700, category: "Accessories", image: "items/scrunchie.jpg", description: "Gentle on hair and easy to wear." },
+            { id: "card-holder", name: "Card Holder", price: 1500, category: "Bags", image: "items/card_holder.jpg", description: "A compact handmade holder for daily essentials." },
+            { id: "drawstring-pouch", name: "Drawstring Pouch", price: 1000, category: "Bags", image: "items/drawstring_pouch.jpg", description: "A useful pouch for small valuables." },
+            { id: "crochet-bag", name: "Crochet Bag", price: 11000, category: "Bags", image: "items/crochet_bag.jpg", description: "A roomy statement bag made by hand." },
+            { id: "tote-bag", name: "Tote Bag", price: 2000, category: "Bags", image: "items/totebaga.jpg", description: "A practical handmade carry-all." },
+            { id: "wallet", name: "Crochet Wallet", price: 1000, category: "Bags", image: "items/wallet.jpg", description: "A compact handmade wallet." },
+            { id: "slippers", name: "Handmade Slippers", price: 7000, category: "Custom", image: "items/leg.jpg", description: "Comfortable custom-made slippers." },
+            { id: "case", name: "Earbud Case", price: 1000, category: "Custom", image: "items/cases.jpg", description: "A handmade case for small essentials." },
+            { id: "ghana-hat", name: "Ghana Ruffled Hat", price: 6000, category: "Custom", image: "items/ghana_ruffledhat.jpg", description: "A bold handmade statement hat." }
+        ];
 
-            for (i = 0; i < items.length; i++) {
-                itemName = items[i].getElementsByClassName('item_name')[0];
-                txtValue = itemName.textContent || itemName.innerText;
+        const formatNaira = value => "₦" + Number(value).toLocaleString("en-NG");
+        const cartKey = "craftscart";
+        let cart = loadCart();
+        let activeFilter = "All";
 
-                if (txtValue.toLowerCase().indexOf(filter) > -1) {
-                    items[i].style.display = "";
-                } else {
-                    items[i].style.display = "none";
-                }
+        function loadCart() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(cartKey));
+                return Array.isArray(saved) ? saved.filter(item => item && item.id && item.quantity > 0) : [];
+            } catch {
+                return [];
             }
         }
-        let cart =
-            JSON.parse(localStorage.getItem('craftscart')) || [];
-        function addtocart(name, price) {
-            if (!cart) { cart = []; }
-            cart.push({ name: name, price: price });
-            localStorage.setItem('craftscart', JSON.stringify(cart));
-            updatecartUI();
-            shownotification();
 
-            if (document.getElementById('cart_drawer').style.display === 'block') {
-                viewCart();
-            }
-
-
-
+        function saveCart() {
+            localStorage.setItem(cartKey, JSON.stringify(cart));
+            renderCart();
         }
 
-
-        function shownotification() {
-            const notification = document.getElementById('notification');
-            notification.style.right = '20px';
-            notification.classList.add('show');
-            setTimeout(() => {
-                notification.classList.remove('show');
-            }, 3000);
-            setTimeout(() => {
-                notification.style.right = '-300px';
-            }, 2000)
+        function renderFilters() {
+            const categories = ["All", ...new Set(products.map(product => product.category))];
+            document.getElementById("filters").innerHTML = categories.map(category =>
+                `<button class="filter ${category === activeFilter ? "active" : ""}" type="button" data-filter="${category}">${category}</button>`
+            ).join("");
         }
-        function updatecartUI() {
-            const cart_bt = document.getElementById('cart_bt');
-            if (cart_bt) {
-                cart_bt.innerText = "🛒 Cart (" + cart.length + ")";
-            }
+
+        function renderProducts() {
+            const search = document.getElementById("search").value.trim().toLowerCase();
+            const filtered = products.filter(product =>
+                (activeFilter === "All" || product.category === activeFilter) &&
+                (product.name.toLowerCase().includes(search) || product.description.toLowerCase().includes(search))
+            );
+            const grid = document.getElementById("product-grid");
+            grid.innerHTML = filtered.length ? filtered.map(product => `
+                <article class="product-card">
+                    <div class="product-image-wrap">
+                        <img class="product-image" src="${product.image}" alt="${product.name}" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-bottom">
+                            <span class="price">${formatNaira(product.price)}</span>
+                            <button class="add-button" type="button" data-add="${product.id}">Add to cart</button>
+                        </div>
+                    </div>
+                </article>`).join("") :
+                `<div class="empty-state"><h3>No matching pieces</h3><p>Try another search or category.</p></div>`;
         }
-        window.addEventListener('DOMContentLoaded', () => {
-            updatecartUI();
-        });
 
-        /*function viewCart() {
+        function addToCart(id) {
+            const product = products.find(item => item.id === id);
+            if (!product) return;
+            const existing = cart.find(item => item.id === id);
+            if (existing) existing.quantity += 1;
+            else cart.push({ id, quantity: 1 });
+            saveCart();
+            showNotification(`${product.name} added to cart`);
+        }
 
-            const list = document.getElementById('cart_drawer_items');
-            const totalDisplay = document.getElementById('cart_total');
-            const drawer = document.getElementById('cart_drawer');
+        function changeQuantity(id, delta) {
+            const item = cart.find(entry => entry.id === id);
+            if (!item) return;
+            item.quantity += delta;
+            if (item.quantity <= 0) cart = cart.filter(entry => entry.id !== id);
+            saveCart();
+        }
 
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            saveCart();
+        }
 
-
-            if (list && totalDisplay) {
-                list.innerHTML = ""
-                let total = 0;
-
-                if (cart.length === 0) {
-                    list.innerHTML = "<p style='color: #888; font-style: italic; margin: 15px 0;'>Your Shopping bag is empty. </p>";
-                } else {
-                    cart.forEach(function (item) {
-                        list.innerHTML += `
-                            <div style="display: flex; justify-content: space-between; margin: 8px 0; font-size: 16px;">
-                                <span>${item.name}</span>
-                                <strong>${item.price}</strong>
-                            </div>`;
-                        total += item.price;
-                    });
-                }
-                totalDisplay.innerText = total;
-            }
-            if (drawer) {
-                drawer.style.display = 'block'
-            }
-
-        } */
-
-        function viewCart() {
-            const cart = JSON.parse(localStorage.getItem('craftscart')) || [];
-            const list = document.getElementById('cart_drawer_items');
-            const totalDisplay = document.getElementById('cart_total');
-            const drawer = document.getElementById('cart_drawer');
-
-            if (list && totalDisplay) {
-                list.innerHTML = "";
-                let total = 0;
-
-                if (cart.length === 0) {
-                    list.innerHTML = "<p style='color: #888; font-style: italic; margin: 15px 0;'>Your Shopping bag is empty.</p>";
-                } else {
-                    cart.forEach(item => {
-                        list.innerHTML += `
-                    <div style="display: flex; justify-content: space-between; margin: 8px 0; font-size: 16px;">
-                        <span>${item.name}</span>
-                        <strong>₦${item.price}</strong>
+        function renderCart() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const total = cart.reduce((sum, item) => {
+                const product = products.find(entry => entry.id === item.id);
+                return sum + (product ? product.price * item.quantity : 0);
+            }, 0);
+            document.getElementById("cart-count").textContent = count;
+            document.getElementById("cart-total").textContent = formatNaira(total);
+            document.getElementById("checkout-button").disabled = cart.length === 0;
+            document.getElementById("cart-items").innerHTML = cart.length ? cart.map(item => {
+                const product = products.find(entry => entry.id === item.id);
+                if (!product) return "";
+                return `
+                    <div class="cart-item">
+                        <img src="${product.image}" alt="">
+                        <div>
+                            <div class="cart-item-name">${product.name}</div>
+                            <div class="cart-item-price">${formatNaira(product.price)} each</div>
+                            <div class="quantity-control">
+                                <button type="button" data-change="${product.id}" data-delta="-1" aria-label="Decrease ${product.name} quantity">−</button>
+                                <span>${item.quantity}</span>
+                                <button type="button" data-change="${product.id}" data-delta="1" aria-label="Increase ${product.name} quantity">+</button>
+                            </div>
+                        </div>
+                        <button class="remove-button" type="button" data-remove="${product.id}">Remove</button>
                     </div>`;
-                        total += item.price;
-                    });
-                }
-                totalDisplay.innerText = total;
-            }
-            if (drawer) drawer.style.display = 'block';
+            }).join("") : `<div class="cart-empty"><h3>Your cart is empty</h3><p>Add a handmade piece to get started.</p></div>`;
+        }
+
+        function openCart() {
+            document.getElementById("cart-drawer").classList.add("open");
+            document.getElementById("overlay").classList.add("open");
+            document.body.classList.add("locked");
+            document.getElementById("close-cart").focus();
         }
 
         function closeCart() {
-            const drawer = document.getElementById('cart_drawer');
-            if (drawer) {
-                drawer.style.display = 'none';
-            }
+            document.getElementById("cart-drawer").classList.remove("open");
+            document.getElementById("overlay").classList.remove("open");
+            document.body.classList.remove("locked");
         }
 
-        function clearCart() {
-            cart = [];
-            localStorage.removeItem('craftsCart');
-            updateCartUI();
-            viewCart();
-        }
-        function showHelp() {
-            document.getElementById('help-modal').style.display = "block";
-        }
-
-        function closeHelp() {
-            document.getElementById('help-modal').style.display = "none";
-        }
-        function showAccount() {
-            document.getElementById('account-modal').style.display = "block";
+        let notificationTimer;
+        function showNotification(message) {
+            const notification = document.getElementById("notification");
+            notification.textContent = message;
+            notification.classList.add("show");
+            clearTimeout(notificationTimer);
+            notificationTimer = setTimeout(() => notification.classList.remove("show"), 2200);
         }
 
-        function closeAccount() {
-            document.getElementById('account-modal').style.display = "none";
-        }
+        document.getElementById("product-grid").addEventListener("click", event => {
+            const button = event.target.closest("[data-add]");
+            if (button) addToCart(button.dataset.add);
+        });
+        document.getElementById("filters").addEventListener("click", event => {
+            const button = event.target.closest("[data-filter]");
+            if (!button) return;
+            activeFilter = button.dataset.filter;
+            renderFilters();
+            renderProducts();
+        });
+        document.getElementById("search").addEventListener("input", renderProducts);
+        document.getElementById("cart-items").addEventListener("click", event => {
+            const change = event.target.closest("[data-change]");
+            const remove = event.target.closest("[data-remove]");
+            if (change) changeQuantity(change.dataset.change, Number(change.dataset.delta));
+            if (remove) removeFromCart(remove.dataset.remove);
+        });
+        document.getElementById("cart-button").addEventListener("click", openCart);
+        document.getElementById("close-cart").addEventListener("click", closeCart);
+        document.getElementById("overlay").addEventListener("click", closeCart);
+        document.getElementById("checkout-button").addEventListener("click", () => {
+            if (cart.length) window.location.href = "checkout.html";
+        });
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") closeCart();
+        });
 
-        function registerUser() {
-            const user = document.getElementById('reg-user').value;
-            const email = document.getElementById('reg-email').value;
-            const pass1 = document.getElementById('reg-pass1').value;
-            const pass2 = document.getElementById('reg-pass2').value;
-            const addr = document.getElementById('reg-address').value;
-            const phone = document.getElementById('reg-phone').value;
-
-            if (!user || !email || !pass1 || !addr || !phone) {
-                alert("All fields are required!");
-                return;
-            }
-
-            if (pass1 !== pass2) {
-                alert("Passwords do not match!");
-                return;
-            }
-
-            const userData = {
-                username: user,
-                email: email,
-                password: pass1,
-                address: addr,
-                phone: phone,
-                signupDate: new Date().toLocaleDateString()
-            };
-
-            localStorage.setItem('registeredUser', JSON.stringify(userData));
-
-            alert("Welcome, " + user + "! Your account for Crafts by Oluwanifemi has been created.");
-
-            const accountBtn = document.getElementById('account-btn');
-            if (accountBtn) {
-                accountBtn.innerText = user;
-            }
-
-            closeAccount();
-
-        }
-
-
-
-
-
-        function clearStorage() {
-            localStorage.removeItem('craftscart');
-
-            cart = [];
-
-            viewCart();
-
-            if (typeof updateCartUI === "function") {
-                updatecartUI();
-            }
-
-
-
-            document.getElementById('cart_drawer_items').innerHTML = "<p style='color: #888; font-style: italic; margin: 15px 0;'>Your Shopping bag is empty.</p>";
-            document.getElementById('cart_total').innerText = "0";
-
-            alert("Wipe out entire cart!");
-        }
-
-
-
-
+        renderFilters();
+        renderProducts();
+        renderCart();
     </script>
-    <div id="help-modal"
-        style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:white; border:2px solid #000; padding:20px; z-index:1001; width:300px; font-family: sans-serif;">
-        <h2>How to Shop</h2>
-        <ul>
-            <li><strong>Search:</strong> Type in the search bar to find specific crafts.</li>
-            <li><strong>Add:</strong> Click "Add to cart" under any item you love.</li>
-            <li><strong>View:</strong> Click the "Cart" button in the sidebar to see your total.</li>
-        </ul>
-        <button onclick="closeHelp()">Got it!</button>
-    </div>
-    <div id="account-modal"
-        style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background:white; border:2px solid #000; padding:20px; z-index:1002; width:350px; max-height: 80vh; overflow-y: auto; font-family: sans-serif;">
-        <h2>Create Account</h2>
-
-        <label>Username</label>
-        <input type="text" id="reg-user" placeholder="Enter username" style="width:100%; margin-bottom:10px;">
-
-        <label>Gmail Address</label>
-        <input type="email" id="reg-email" placeholder="example@gmail.com" style="width:100%; margin-bottom:10px;">
-
-        <label>Password</label>
-        <input type="password" id="reg-pass1" placeholder="Create password" style="width:100%; margin-bottom:10px;">
-
-        <label>Confirm Password</label>
-        <input type="password" id="reg-pass2" placeholder="Repeat password" style="width:100%; margin-bottom:10px;">
-
-        <label>Home Address</label>
-        <input type="text" id="reg-address" placeholder="Full address" style="width:100%; margin-bottom:10px;">
-
-        <label>Phone Number</label>
-        <input type="tel" id="reg-phone" placeholder="080..." style="width:100%; margin-bottom:15px;">
-
-        <button onclick="registerUser()"
-            style="width:100%; background:green; color:white; padding:10px; border:none; cursor:pointer;">Create
-            Account</button>
-        <button onclick="closeAccount()"
-            style="width:100%; margin-top:5px; background:lightgray; border:none; padding:5px; cursor:pointer;">Cancel</button>
-    </div>
-    <!--<div id="cart_drawer">
-
-        <h2>Your Shopping bag</h2>
-        <hr>
-        <div id="cart_drawer_items">
-            <h3>Total: <span id="cart_total">0</span></h3>
-        </div>
-        <hr>
-        <button onclick="closeCart()">Close</button>
-        <button onclick="clearStorage()">Clear Cart</button>
-
-    </div>-->
-    <div id="cart_drawer">
-        <h2>Your Shopping bag</h2>
-        <hr>
-        <div id="cart_drawer_items"></div> <!-- only items go here -->
-        <hr>
-        <h3>Total: ₦<span id="cart_total">0</span></h3>
-        <button onclick="closeCart()">Close</button>
-        <button onclick="clearStorage()">Clear Cart</button>
-        <a href="checkout.html">
-            <button type="unavailable">Ckeckout</button>
-        </a>
-
-    </div>
-
 </body>
-
 </html>
